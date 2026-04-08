@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Трудоустройство подростков в Нерюнгри</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, Arial, sans-serif;
+            background-color: #f5f7fa;
+            color: #334155;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        h1 {
+            text-align: center;
+            padding: 50px 20px;
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            color: #1e293b;
+            background-color: #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin: 0;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+        section {
+            margin: 40px 0;
+            padding: 30px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        section h2 {
+            margin-top: 0;
+            color: #1e293b;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        section p {
+            font-size: 1.1rem;
+            color: #475569;
+            margin-bottom: 15px;
+        }
+        .steps {
+            padding-left: 20px;
+            margin: 20px auto 0;
+            text-align: left;
+            max-width: 100%;
+            list-style: decimal;
+        }
+        .steps li {
+            background: #f8fafc;
+            border-left: 4px solid #3b82f6;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            border-radius: 0 8px 8px 0;
+            font-size: 1.05rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .steps li:hover {
+            transform: translateX(4px);
+            box-shadow: 0 2px 8px rgba(59, 130, 246, 0.15);
+        }
+
+        /* 📌 Блок компаний: шире, но с отступами */
+        .companies-section {
+            max-width: 1600px;
+            margin: 40px auto;
+            padding: 40px 30px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        .companies-section h2 {
+            margin-top: 0;
+            color: #1e293b;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            margin-bottom: 40px;
+        }
+
+        /* 📌 Сетка карточек компаний */
+        .companies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* 📌 Карточка компании */
+        .company-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .company-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        /* 📌 Фото/логотип компании */
+        .company-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: white;
+            overflow: hidden;
+        }
+        .company-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* 📌 Название компании */
+        .company-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        /* 📌 Контакты */
+        .company-contacts {
+            width: 100%;
+            margin-top: auto;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 8px 0;
+            font-size: 0.95rem;
+            color: #475569;
+        }
+        .contact-icon {
+            font-size: 1.1rem;
+        }
+        .contact-item a {
+            color: #3b82f6;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .contact-item a:hover {
+            color: #1e40af;
+            text-decoration: underline;
+        }
+
+        /* 📌 ПОДВАЛ САЙТА */
+        .site-footer {
+            background-color: #1e293b;
+            color: #cbd5e1;
+            padding: 50px 20px 30px;
+            text-align: center;
+            margin-top: auto;
+        }
+        .footer-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .footer-project {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #f8fafc;
+            margin-bottom: 8px;
+        }
+        .footer-location {
+            font-size: 1rem;
+            color: #94a3b8;
+            margin-bottom: 25px;
+        }
+        .footer-divider {
+            border: 0;
+            border-top: 1px solid #334155;
+            margin: 25px 0;
+        }
+        .footer-copy {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin: 0;
+        }
+
+        /* 📌 АЛГОРИТМ: СТРОГО СЛЕВА */
+        .algorithm-section {
+            margin: 40px auto 40px 0; /* top | right=auto (толкает влево) | bottom | left=0 */
+            max-width: 600px;
+            text-align: left;
+        }
+
+        /* Адаптивность для мобильных */
+        @media (max-width: 768px) {
+            .algorithm-section {
+                margin: 40px 0; /* На телефонах тоже прижат влево, но на всю ширину */
+                max-width: 100%;
+            }
+            .companies-section {
+                margin: 40px 10px;
+                padding: 30px 15px;
+            }
+            .companies-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .company-card {
+                padding: 25px 20px;
+            }
+            .site-footer {
+                padding: 40px 15px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Трудоустройства подростков в городе Нерюнгри</h1>
+
+    <div class="container">
+        <!-- Блок О проекте (не изменён, по центру) -->
+        <section class="about-section">
+            <h2>О проекте</h2>
+            <p>Исследовательский проект <strong>«Нерюнгри как благоприятная среда для трудоустройства подростков»</strong></p>
+            <p>Работа для подростков — это не столько источник финансов, но и способ самоутверждения. Работа, пусть даже временная, дает возможность почувствовать себя взрослым и независимым.</p>
+            <p>Государственная услуга по организации временного трудоустройства несовершеннолетних граждан направлена на обеспечение права граждан на труд и вознаграждение за него.</p>
+        </section>
+
+        <!-- Блок Алгоритм (теперь СТРОГО СЛЕВА) -->
+        <section class="algorithm-section">
+            <h2>Алгоритм приёма на работу</h2>
+            <ol class="steps">
+                <li>Перед приемом на работу подросток должен пройти медосмотр;</li>
+                <li>Заключается трудовой договор с работодателем (в 14-15 лет только с письменного согласия родителей);</li>
+                <li>Оформляется трудовая книжка;</li>
+                <li>Издается приказ о приеме на работу несовершеннолетнего.</li>
+            </ol>
+        </section>
+    </div>
+
+    <!-- Блок компаний с карточками -->
+    <section class="companies-section">
+        <h2>Компании, которые могут предложить вакансии для несовершеннолетних в Нерюнгри</h2>
+        
+        <div class="companies-grid">
+            <!-- Карточка 1: КОЛМАР -->
+            <div class="company-card">
+                <div class="company-photo">К</div>
+                <div class="company-name">ООО "УК" "КОЛМАР"</div>
+                <div class="company-contacts">
+                    <div class="contact-item"><span class="contact-icon">📞</span><a href="tel:+79245602525">+7-924-560-25-25</a></div>
+                    <div class="contact-item"><span class="contact-icon">📞</span><a href="tel:+79248797634">+7 (924) 879-76-34</a></div>
+                </div>
+            </div>
+
+            <!-- Карточка 2: ЯКУТУГОЛЬ -->
+            <div class="company-card">
+                <div class="company-photo" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">Я</div>
+                <div class="company-name">АО ХК "ЯКУТУГОЛЬ"</div>
+                <div class="company-contacts">
+                    <div class="contact-item"><span class="contact-icon">📞</span><a href="tel:+79841101334">+7-984-110-13-34</a></div>
+                    <div class="contact-item"><span class="contact-icon">📞</span><a href="tel:+74114733535">+7 (41147) 3-35-35</a></div>
+                </div>
+            </div>
+
+            <!-- Карточка 3: ЭЛЬГАУГОЛЬ -->
+            <div class="company-card">
+                <div class="company-photo" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">Э</div>
+                <div class="company-name">ООО "ЭЛЬГАУГОЛЬ"</div>
+                <div class="company-contacts">
+                    <div class="contact-item"><span class="contact-icon">📞</span><a href="tel:+74114792252">+7 411 479-22-52</a></div>
+                    <div class="contact-item"><span class="contact-icon">📞</span><a href="tel:+79245999495">+7 924 599-94-95</a></div>
+                    <div class="contact-item"><span class="contact-icon">📞</span><a href="tel:+79141183105">+7 914 118-31-05</a></div>
+                </div>
+            </div>
+
+            <!-- Карточка 4: ГИМНАЗИЯ №2 -->
+            <div class="company-card">
+                <div class="company-photo" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">Г</div>
+                <div class="company-name">МБОУ "ГИМНАЗИЯ №2"</div>
+                <div class="company-contacts">
+                    <div class="contact-item"><span class="contact-icon">📞</span><a href="tel:+74114742644">+7 (41147) 4-26-44</a></div>
+                </div>
+            </div>
+
+            <!-- Карточка 5: Парк отдыха и культуры -->
+            <div class="company-card">
+                <div class="company-photo" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">П</div>
+                <div class="company-name">Парк отдыха и культуры им. Г.И. Чиряева</div>
+                <div class="company-contacts">
+                    <div class="contact-item"><span class="contact-icon">📞</span><a href="tel:89241615998">8 (924) 161-59-98</a></div>
+                </div>
+            </div>
+
+            <!-- Карточка 6: Детский мир -->
+            <div class="company-card">
+                <div class="company-photo" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">Д</div>
+                <div class="company-name">Магазин «Детский мир»</div>
+                <div class="company-contacts">
+                    <div class="contact-item"><span class="contact-icon">📞</span><a href="tel:88002500000">8 (800) 250-00-00</a></div>
+                </div>
+            </div>
+
+            <!-- Карточка 7: ТТК -->
+            <div class="company-card">
+                <div class="company-photo" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);">Т</div>
+                <div class="company-name">ТТК</div>
+                <div class="company-contacts">
+                    <div class="contact-item"><span class="contact-icon">📞</span><a href="tel:88007750775">8 (800) 775-07-75</a></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🦶 ПОДВАЛ -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p class="footer-project">Исследовательский проект «Нерюнгри как благоприятная среда для трудоустройства подростков»</p>
+            <p class="footer-location">📍 г. Нерюнгри, Республика Саха (Якутия)</p>
+            <hr class="footer-divider">
+            <p class="footer-copy">© 2026 Все права защищены. Сайт создан в образовательных и информационных целях.</p>
+        </div>
+    </footer>
+</body>
+</html>
